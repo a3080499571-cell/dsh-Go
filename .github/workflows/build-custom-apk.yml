@@ -34,10 +34,12 @@ jobs:
           flutter pub get --enforce-lockfile
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           printf 'sdk.dir=%s\nflutter.sdk=%s\n' "$SDK" "$FLUTTER_ROOT" > android/local.properties
-      - name: Ensure Gradle wrapper
+      - name: Ensure Gradle wrapper (use preinstalled Gradle)
         working-directory: app/android
         run: |
-          if [ ! -x gradlew ]; then gradle wrapper --gradle-version 9.3.1 --no-daemon; fi
+          if [ ! -f gradle/wrapper/gradle-wrapper.properties ]; then gradle wrapper --gradle-version 9.3.1 --no-daemon; fi
+          printf '#!/bin/sh\nexec gradle "$@"\n' > gradlew
+          chmod +x gradlew
       - name: Build debug APK
         run: bash tooling/build-apk.sh --debug -f arm64
       - name: Upload APK

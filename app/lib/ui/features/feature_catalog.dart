@@ -15,6 +15,7 @@ import '../../plugins/seams/seams.dart';
 import '../../state/android_features.dart';
 import '../../state/plugins_state.dart';
 import '../../state/slim_mode_state.dart';
+import '../vm/android_vm_page.dart';
 import '../common/feature_tile.dart';
 import '../agents/team_page.dart';
 import '../hive/hive_front.dart';
@@ -423,6 +424,13 @@ final featureSections = <FeatureSection>[
       summary: (l10n) => l10n.catalogRemoteSummary,
       icon: AppIcons.remoteHosts,
       native: (_) => const RemoteScreen(),
+    ),
+    FeatureItem.localized(
+      id: 'android-vm',
+      title: (l10n) => 'Android 虚拟机',
+      summary: (l10n) => '带 root 的 Android 虚拟机（M1 占位）',
+      icon: Icons.android,
+      native: (_) => const AndroidVmPage(),
     ),
   ], id: settingsFeatureSection),
 ];

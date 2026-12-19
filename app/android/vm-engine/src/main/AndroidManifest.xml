@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <service
+            android:name="io.github.ccch1mneyyy.vmengine.VmService"
+            android:exported="false"
+            android:process=":vm" />
+        <activity
+            android:name="io.github.ccch1mneyyy.vmengine.VmActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+    </application>
+</manifest>

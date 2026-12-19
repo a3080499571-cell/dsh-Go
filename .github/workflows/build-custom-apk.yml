@@ -1,6 +1,8 @@
 name: build-custom-apk
 on:
   workflow_dispatch:
+  push:
+    branches: [vm]
 
 jobs:
   build:
